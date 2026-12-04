@@ -40,6 +40,9 @@ def display_report(state: dict) -> None:
     raw = state.get("final_report", "")
     redacted = redact_pii(raw)
 
+    if state.get("quality_passed") is False:
+        print(f"\n⚠️  NOT APPROVED: the critic rejected this report "
+              f"{state.get('revision_count', '—')} times. Review it before use.")
     print("\n" + "=" * 72)
     print("FINAL COMPLIANCE REPORT (PII-redacted)")
     print("=" * 72)
