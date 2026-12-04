@@ -39,8 +39,8 @@ def citation_accuracy(report: str) -> dict:
     if not report:
         return {"score": 1.0, "n_citations": 0, "hallucinated_ids": []}
 
-    # Extract IDs that look like TXN_… or EVENT_… patterns
-    raw_citations = re.findall(r"\b(?:TXN|EVENT|AE)[_\-][A-Z0-9_\-]+\b", report)
+    # Extract IDs that look like TXN_… / EVENT_… / AE-… patterns, or real txn IDs (T-5001)
+    raw_citations = re.findall(r"\b(?:(?:TXN|EVENT|AE)[_\-][A-Z0-9_\-]+|T-\d+)\b", report)
     if not raw_citations:
         return {"score": 1.0, "n_citations": 0, "hallucinated_ids": []}
 
