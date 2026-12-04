@@ -137,7 +137,10 @@ def refiner_node(state: ComplianceState) -> dict:
         f"Current draft:\n{state.get('final_report', '')}\n\n"
         f"Critic feedback:\n{state.get('critic_feedback', '')}"
     )
-    return {"final_report": _llm_text(sys, user)}
+    return {
+        "final_report": _llm_text(sys, user),
+        "rewrite_count": state.get("rewrite_count", 0) + 1,
+    }
 
 
 def route_after_critic(state: ComplianceState) -> str:
