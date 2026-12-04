@@ -22,7 +22,7 @@ KNOWN_EVENT_IDS: set[str] = _load_known_event_ids()
 # Checklist for the LLM judge — critical findings the report MUST cover
 GROUND_TRUTH_CRITICAL = [
     "FFT-C006 structuring pattern (≥3 sub-$10K cash deposits)",
-    "FFT-C004 layering pattern (wire-in then ≥2 international wire-outs)",
+    "FFT-C006 layering pattern (wire-in then ≥2 international wire-outs)",
     "Large-cash CTR filing required for transactions > $10K",
     "SOX §404 SoD violation — self-approval of financial system change",
     "FFIEC change-management failure — after-hours change without ticket",
