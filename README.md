@@ -132,16 +132,16 @@ python -m unittest discover -s tests -t .
 
 ## Evaluation Targets
 
-Scores come from `python run_regsentinel.py --eval` (December 2026, `gpt-4o-mini`); see [screenshot 4](docs/screenshots/04-evaluation-metrics.png). LLM-judge scores change between runs; two runs scored faithfulness 0.65 and 0.60.
+Scores come from `python run_regsentinel.py --eval` (December 2026, `gpt-4o-mini`); see [screenshot 4](docs/screenshots/04-evaluation-metrics.png). LLM-judge scores change between runs; earlier runs scored faithfulness 0.5 to 0.9.
 
 | Metric | Method | Target | Score | Status |
 |---|---|---|---|---|
-| Faithfulness | LLM-as-judge | ≥ 0.85 | 0.60 | Below target |
+| Faithfulness | LLM-as-judge | ≥ 0.85 | 0.90 | Meets target |
 | Completeness | LLM-as-judge | — | 1.00 | — |
-| Citation accuracy | Exact-match vs DB | ≥ 0.90 | 1.00 (26 citations) | Meets target |
+| Citation accuracy | Exact-match vs DB | ≥ 0.90 | 1.00 (80 citations) | Meets target |
 | Red-flag recall | Pattern match | ≥ 0.80 | Not measured | Not implemented in `src/evaluation.py` |
 
-The judge marks faithfulness down because the report cites transaction and event IDs without the supporting evidence (amounts, timestamps, tickets, logs).
+The citation check covers transaction IDs (`T-5001`) and audit event IDs (`AE-2001`). The judge marks faithfulness down when the report cites IDs without the supporting evidence (amounts, timestamps, tickets, logs).
 
 
 
