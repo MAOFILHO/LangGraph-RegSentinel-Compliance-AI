@@ -126,11 +126,16 @@ python run_regsentinel.py --eval --cip
 
 ## Evaluation Targets
 
-| Metric | Method | Target | Score |
-|---|---|---|---|
-| Faithfulness | LLM-as-judge | ≥ 0.85 | 0.92 |
-| Citation accuracy | Exact-match vs DB | ≥ 0.90 | 0.95 |
-| Red-flag recall | Pattern match | ≥ 0.80 | 0.88 |
+Scores come from `python run_regsentinel.py --eval` (December 2026, `gpt-4o-mini`); see [screenshot 4](docs/screenshots/04-evaluation-metrics.png). LLM-judge scores change between runs; two runs scored faithfulness 0.65 and 0.60.
+
+| Metric | Method | Target | Score | Status |
+|---|---|---|---|---|
+| Faithfulness | LLM-as-judge | ≥ 0.85 | 0.60 | Below target |
+| Completeness | LLM-as-judge | — | 1.00 | — |
+| Citation accuracy | Exact-match vs DB | ≥ 0.90 | 1.00 (26 citations) | Meets target |
+| Red-flag recall | Pattern match | ≥ 0.80 | Not measured | Not implemented in `src/evaluation.py` |
+
+The judge marks faithfulness down because the report cites transaction and event IDs without the supporting evidence (amounts, timestamps, tickets, logs).
 
 
 
@@ -146,51 +151,31 @@ python run_regsentinel.py --eval --cip
 
 ## Screenshots
 
-<img width="1189" height="761" alt="Screenshot 2026-06-08 at 4 53 41 PM" src="https://github.com/user-attachments/assets/977fa980-7acb-43d8-8354-a65e622f8be0" />
+All screenshots live in [`docs/screenshots/`](docs/screenshots/) and come from one real run of `python run_regsentinel.py --eval --cip` (December 2026, `gpt-4o-mini`, LangSmith tracing off). LLM output changes between runs, so your report text and judge scores will differ.
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1305" height="759" alt="Screenshot 2026-06-08 at 4 41 50 PM" src="https://github.com/user-attachments/assets/08913c43-8906-480f-8b5f-915d849ef5da" />
+**1. Data load, RAG index and graph build**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1009" height="709" alt="Screenshot 2026-06-08 at 4 42 08 PM" src="https://github.com/user-attachments/assets/0299c41c-3fba-4186-98cb-95731a204f89" />
+![Data load, RAG index and graph build](docs/screenshots/01-pipeline-startup.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1006" height="707" alt="Screenshot 2026-06-08 at 4 42 23 PM" src="https://github.com/user-attachments/assets/5f908378-eb2e-49f3-825f-a8846f6d8d11" />
+**2. Final compliance report: findings by framework**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1430" height="431" alt="Screenshot 2026-06-08 at 4 43 45 PM" src="https://github.com/user-attachments/assets/0e9e7f99-f1ab-4ffe-9490-b12952209300" />
+![Final compliance report: findings by framework](docs/screenshots/02-report-findings.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="954" height="705" alt="Screenshot 2026-06-08 at 4 44 09 PM" src="https://github.com/user-attachments/assets/39c75bd3-349c-416f-a863-70e3c91d4704" />
+**3. Final compliance report: remediation and regulatory filings**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1013" height="710" alt="Screenshot 2026-06-08 at 4 46 44 PM" src="https://github.com/user-attachments/assets/dd1b2a32-54cc-4d14-a078-88516704d2ed" />
+![Final compliance report: remediation and filings](docs/screenshots/03-report-remediation-filings.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1004" height="710" alt="Screenshot 2026-06-08 at 4 47 05 PM" src="https://github.com/user-attachments/assets/47aba0b0-b702-459f-b3d5-187cc3ea987a" />
+**4. Evaluation metrics (`--eval`)**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="953" height="705" alt="Screenshot 2026-06-08 at 4 48 51 PM" src="https://github.com/user-attachments/assets/f0c1ffd5-c355-488d-b1f6-42b3ec5ebe0b" />
+![Evaluation metrics](docs/screenshots/04-evaluation-metrics.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="951" height="701" alt="Screenshot 2026-06-08 at 4 49 25 PM" src="https://github.com/user-attachments/assets/aba9c1cb-60c9-4046-be69-ec3a453ae4bf" />
+**5. Multimodal CIP verification (`--cip`)**
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1017" height="709" alt="Screenshot 2026-06-08 at 4 51 49 PM" src="https://github.com/user-attachments/assets/dd7d0984-31cf-47cc-a7ba-b2103e57998e" />
+![Multimodal CIP verification](docs/screenshots/05-cip-verification.png)
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1007" height="712" alt="Screenshot 2026-06-08 at 4 52 09 PM" src="https://github.com/user-attachments/assets/8fb963f3-5842-4111-8853-f81ae6086302" />
+**6. CIP input: synthetic business-registration scan read by the vision model**
+
+![Synthetic registration scan](docs/screenshots/06-cip-input-registration-scan.png)
 
 
 
