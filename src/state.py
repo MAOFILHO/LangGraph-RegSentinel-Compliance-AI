@@ -19,4 +19,5 @@ class ComplianceState(TypedDict, total=False):
     final_report: str
     critic_feedback: str
     quality_passed: bool
-    revision_count: int
+    revision_count: int  # critic reviews run
+    rewrite_count: int   # refiner rewrites run

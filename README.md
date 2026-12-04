@@ -98,6 +98,12 @@ python run_regsentinel.py --cip
 python run_regsentinel.py --eval --cip
 ```
 
+### 4 — Run the tests
+```bash
+# Uses a fake LLM: no OpenAI calls, no cost (still needs a .env file)
+python -m unittest discover -s tests -t .
+```
+
 
 
 ## Capstone Tasks Implemented
