@@ -5,6 +5,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from src.config import OPENAI_MODEL
+from src.evaluation import citation_accuracy
 from src.guardrails import scan_transaction_memos
 from src.state import ComplianceState
 from src.tools import (
@@ -132,13 +133,25 @@ def critic_node(state: ComplianceState) -> dict:
 
 
 def refiner_node(state: ComplianceState) -> dict:
-    sys = "Rewrite ONLY the sections the critic flagged. Return the FULL improved report."
+    sys = (
+        "Rewrite ONLY the sections the critic flagged. Return the FULL improved report. "
+        "Use ONLY evidence from the source findings: never invent transaction IDs, event IDs, "
+        "amounts or dates. If evidence is missing there, say so instead."
+    )
     user = (
         f"Current draft:\n{state.get('final_report', '')}\n\n"
-        f"Critic feedback:\n{state.get('critic_feedback', '')}"
+        f"Critic feedback:\n{state.get('critic_feedback', '')}\n\n"
+        f"Source findings (the only allowed evidence):\n"
+        f"Regulations:\n{state.get('regulation_findings', '')}\n\n"
+        f"Transactions:\n{state.get('transaction_findings', '')}\n\n"
+        f"Audit log:\n{state.get('audit_findings', '')}"
     )
+    rewrite = _llm_text(sys, user)
+    # Never accept a rewrite that cites IDs absent from the bank data: keep the prior draft.
+    if citation_accuracy(rewrite)["hallucinated_ids"]:
+        rewrite = state.get("final_report", "")
     return {
-        "final_report": _llm_text(sys, user),
+        "final_report": rewrite,
         "rewrite_count": state.get("rewrite_count", 0) + 1,
     }
 
